@@ -32,7 +32,7 @@ flowchart TD
     T[Optional phone provider adapter] -. when configured .-> C
 ```
 
-## Run on GitHub Codespaces (Android-friendly)
+## Run on GitHub Codespaces
 
 1. Open this repository in GitHub Codespaces from your phone (GitHub app or browser → repository → **Code** → **Codespaces** → **Create codespace**).
 2. In the Codespaces terminal, run:
