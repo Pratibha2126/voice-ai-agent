@@ -1,0 +1,8 @@
+langchain>=0.3.0
+langchain-core>=0.3.0
+langgraph>=0.2.0
+psycopg[binary]>=3.2.0
+pymongo>=4.8.0
+python-dotenv>=1.0.1
+langsmith>=0.1.100
+pytest>=8.0.0
