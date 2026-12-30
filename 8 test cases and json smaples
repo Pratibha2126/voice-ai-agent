@@ -1,0 +1,103 @@
+Testing Documentation
+
+AI-Powered Voice-Based Repair Appointment Booking System
+
+1. Test Case Results
+
+Test ID| Test Scenario| Expected Result
+TC01| User Greeting| AI responds with welcome message
+TC02| Repair Request| AI identifies repair requirement
+TC03| Customer Details| Collects customer information
+TC04| Invalid Phone Number| Requests valid phone number
+TC05| Address Collection| Collects customer address
+TC06| Appointment Time Validation| Validates preferred time slot
+TC07| Appointment Confirmation| Confirms appointment successfully
+TC08| New Session| Starts a new customer session
+
+2. JSON Test Samples
+
+TC01 – Greeting
+
+{
+  "message": "Hello",
+  "language": "en",
+  "session_id": "test-001"
+}
+
+TC02 – Repair Request
+
+{
+  "message": "I need washing machine repair",
+  "language": "en",
+  "session_id": "test-002"
+}
+
+TC03 – Customer Details
+
+{
+  "message": "Pratibha",
+  "language": "en",
+  "session_id": "test-003"
+}
+
+TC04 – Invalid Phone Number
+
+{
+  "message": "123",
+  "language": "en",
+  "session_id": "test-004"
+}
+
+TC05 – Address Collection
+
+{
+  "message": "Lonere, Raigad",
+  "language": "en",
+  "session_id": "test-005"
+}
+
+TC06 – Appointment Time Validation
+
+{
+  "message": "Not sure",
+  "language": "en",
+  "session_id": "test-006"
+}
+
+TC07 – Appointment Confirmation
+
+{
+  "message": "Yes",
+  "language": "en",
+  "session_id": "test-007"
+}
+
+TC08 – New Session
+
+{
+  "message": "I need refrigerator repair",
+  "language": "en",
+  "session_id": "test-008"
+}
+
+3. Sample Successful Booking Record
+
+{
+  "booking_id": 2,
+  "customer_name": "Sample Customer",
+  "phone": "9876543210",
+  "appliance": "Washing Machine",
+  "problem": "Not starting",
+  "address": "Lonere, Raigad",
+  "landmark": "Near College",
+  "preferred_slot": "Tomorrow Morning",
+  "language": "en",
+  "technician": "TECH-02",
+  "status": "Confirmed"
+}
+
+4. Testing Conclusion
+
+The system testing documentation covers eight major test scenarios, including customer interaction, repair request handling, input validation, appointment scheduling, booking confirmation and session management.
+
+Note: JSON samples are illustrative. Actual test results should be verified against the running application before marking tests as passed.
