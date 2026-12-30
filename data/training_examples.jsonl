@@ -1,0 +1,10 @@
+{"input":"My name is Rahul Sharma","output":{"customer_name":"Rahul Sharma","language":"en"}}
+{"input":"मेरा नाम प्रिया शर्मा है","output":{"customer_name":"प्रिया शर्मा","language":"hi"}}
+{"input":"My mobile number is 9876543210","output":{"phone":"9876543210","language":"en"}}
+{"input":"मेरा AC खराब है","output":{"appliance":"AC","language":"hi"}}
+{"input":"My refrigerator is not cooling","output":{"appliance":"refrigerator","problem":"not cooling","language":"en"}}
+{"input":"मेरी वॉशिंग मशीन काम नहीं कर रही है","output":{"appliance":"washing machine","problem":"not working","language":"hi"}}
+{"input":"There is a burning smell from my microwave","output":{"appliance":"microwave","problem":"burning smell","urgent":true,"language":"en"}}
+{"input":"मुझे कल दोपहर का समय चाहिए","output":{"preferred_slot":"tomorrow afternoon","language":"hi"}}
+{"input":"My address is Shivaji Nagar, Pune","output":{"address":"Shivaji Nagar, Pune","language":"en"}}
+{"input":"मुझे कल सुबह 10 बजे अपॉइंटमेंट चाहिए","output":{"preferred_slot":"tomorrow at 10 AM","language":"hi"}}

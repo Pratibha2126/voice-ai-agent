@@ -27,7 +27,7 @@ class EightAssignmentScenarios(unittest.TestCase):
         self.assertEqual(self.call.handle(None).action, "retry")
 
     def test_06_bilingual_detail_collection(self):
-        d = self.details.collect({"appliance":"AC","problem":"पानी टपक रहा है",
+        d = self.details.collect({"customer_name":"Pratibha","phone":"9000000000","appliance":"AC","problem":"पानी टपक रहा है",
             "address":"Pune","landmark":"मंदिर के पास","preferred_slot":"सुबह 10 बजे"}, "hi")
         self.assertEqual(d.language, "hi")
         self.assertEqual(self.details.missing_fields(d), [])

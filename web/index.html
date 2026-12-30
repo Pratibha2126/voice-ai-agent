@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shramii AI Voice Assistant</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    background: #101827;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 480px;
+    padding: 28px;
+    background: #202d40;
+    border-radius: 18px;
+    text-align: center;
+}
+
+select, button {
+    padding: 12px;
+    margin: 8px 4px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+button {
+    background: #16a34a;
+    color: white;
+    cursor: pointer;
+}
+
+.stop { background: #dc3545; }
+
+.response {
+    margin-top: 20px;
+    padding: 15px;
+    background: #172235;
+    border-radius: 10px;
+    text-align: left;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🎙️ Shramii AI</h1>
+<p>Home Appliance Repair Voice Assistant</p>
+
+<select id="language">
+<option value="en-IN">English</option>
+<option value="hi-IN">Hindi</option>
+</select>
+
+<br>
+
+<button id="startBtn" onclick="startListening()">
+🎤 Start Speaking
+</button>
+
+<button class="stop" onclick="stopListening()">
+Stop
+</button>
+
+<p id="status">Ready to listen</p>
+
+<div class="response">
+<b>You said:</b>
+<p id="userText">Your question will appear here.</p>
+<hr>
+<b>Shramii AI:</b>
+<p id="aiResponse">AI response will appear here.</p>
+</div>
+
+</div>
+
+<script>
+const API_URL = window.location.origin + "/api/chat";
+
+const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+let recognition;
+let isListening = false;
+
+if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+
+    recognition.onresult = async function(event) {
+        const text = event.results[0][0].transcript;
+        document.getElementById("userText").innerText = text;
+        await askShramii(text);
+    };
+
+    recognition.onerror = function(event) {
+        document.getElementById("status").innerText =
+            "Microphone error: " + event.error;
+    };
+
+    recognition.onend = function() {
+        isListening = false;
+        document.getElementById("startBtn").disabled = false;
+    };
+} else {
+    document.getElementById("status").innerText =
+        "Speech recognition is not supported. Try Chrome.";
+}
+
+function startListening() {
+    if (!recognition || isListening) return;
+
+    recognition.lang = document.getElementById("language").value;
+    isListening = true;
+
+    document.getElementById("startBtn").disabled = true;
+    document.getElementById("status").innerText = "Listening...";
+
+    recognition.start();
+}
+
+function stopListening() {
+    if (recognition && isListening) {
+        recognition.stop();
+    }
+
+    isListening = false;
+    document.getElementById("status").innerText = "Stopped";
+}
+
+async function askShramii(question) {
+    document.getElementById("status").innerText =
+        "Shramii AI is thinking...";
+
+    try {
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+                message: question,
+                language: document.getElementById("language").value.startsWith("hi") ? "hi" : "en",
+                session_id: "browser-demo"
+            })
+        });
+
+        if (!response.ok) {
+            throw new Error("Backend error: " + response.status);
+        }
+
+        const data = await response.json();
+        const answer = data.reply;
+
+        if (!answer) {
+            throw new Error("Backend did not return a reply.");
+        }
+
+        document.getElementById("aiResponse").innerText = answer;
+        document.getElementById("status").innerText =
+            "Response received";
+
+        speakAnswer(answer);
+
+    } catch (error) {
+        document.getElementById("status").innerText =
+            "Connection error: " + error.message;
+        console.error(error);
+    }
+}
+
+function speakAnswer(answer) {
+    window.speechSynthesis.cancel();
+
+    const speech = new SpeechSynthesisUtterance(answer);
+    speech.lang = document.getElementById("language").value;
+    speech.rate = 1;
+
+    window.speechSynthesis.speak(speech);
+}
+</script>
+
+</body>
+</html>

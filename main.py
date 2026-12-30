@@ -17,7 +17,7 @@ def main():
     response = input("Simulate customer response (yes/no/reschedule/blank/other): ").strip()
     result = caller.handle(response or None)
     print(f"{result.status}: {result.message}")
-    print("Mock call adapter:", MockCallingAdapter().call("9000000000", "Appointment reminder"))
+    print("Mock2 call adapter:", MockCallingAdapter().call("9000000000", "Appointment reminder"))
 
     rag = RepairRAG()
     question = input("\nAsk repair FAQ/pricing (or press Enter to skip): ").strip()
@@ -42,3 +42,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+    

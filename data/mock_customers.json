@@ -1,0 +1,17 @@
+[
+  {
+    "customer_name": "Pratibha",
+    "phone": "9000000001",
+    "language": "English"
+  },
+  {
+    "customer_name": "Rahul",
+    "phone": "9000000002",
+    "language": "Hindi"
+  },
+  {
+    "customer_name": "Demo Customer",
+    "phone": "9000000003",
+    "language": "English"
+  }
+]
