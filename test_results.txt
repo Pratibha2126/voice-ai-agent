@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform linux -- Python 3.14.2, pytest-9.2.0, pluggy-1.7.0 -- /workspaces/voice-ai-agent/venv/bin/python
+cachedir: .pytest_cache
+rootdir: /workspaces/voice-ai-agent
+plugins: anyio-4.17.0, langsmith-0.18.4
+collecting ... collected 8 items
+
+test_scenarios.py::EightAssignmentScenarios::test_01_appointment_confirmation PASSED [ 12%]
+test_scenarios.py::EightAssignmentScenarios::test_02_cancellation PASSED [ 25%]
+test_scenarios.py::EightAssignmentScenarios::test_03_rescheduling PASSED [ 37%]
+test_scenarios.py::EightAssignmentScenarios::test_04_wrong_key_reprompt PASSED [ 50%]
+test_scenarios.py::EightAssignmentScenarios::test_05_no_answer_retry PASSED [ 62%]
+test_scenarios.py::EightAssignmentScenarios::test_06_bilingual_detail_collection PASSED [ 75%]
+test_scenarios.py::EightAssignmentScenarios::test_07_technician_assignment_and_waitlist PASSED [ 87%]
+test_scenarios.py::EightAssignmentScenarios::test_08_urgent_escalation_and_graph_booking PASSED [100%]
+
+============================== 8 passed in 0.35s ===============================
